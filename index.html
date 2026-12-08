@@ -3,1383 +3,1144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestra Historia • Calendario de Adviento</title>
-  <!-- Tailwind CSS -->
+  <title>Doce Recuerdos &amp; Una Promesa</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cormorant Garamond, Inter y JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
           },
           colors: {
-            night: '#0b090c',
-            wine: {
-              950: '#1c0a10',
-              900: '#2d0f18',
-              800: '#4a1726',
-              700: '#6b2137',
-              500: '#a63a58',
-            },
-            forest: {
-              950: '#091410',
-              900: '#10241d',
-              800: '#19382d',
-            },
-            gold: {
-              200: '#f5e6c4',
-              300: '#e8cd94',
-              400: '#d8b065',
-              500: '#c29342',
-            }
+            night: '#0a0709',
+            wine: '#240b14',
+            pine: '#0f231d',
+            gold: '#e5c17b',
+            goldLight: '#f6e2b3',
+            cream: '#f7f2ea',
+            blush: '#e8a5b5',
           }
         }
       }
     }
   </script>
-
   <style>
-    /* Scroll vertical fluido en todo momento */
+    * {
+      box-sizing: border-box;
+    }
     html, body {
+      min-height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
-      scroll-behavior: smooth;
     }
-
     body {
-      background-color: #0b090c;
+      background-color: #0a0709;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(74, 23, 38, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(16, 36, 29, 0.45) 0%, transparent 50%),
-        radial-gradient(circle at 50% 90%, rgba(45, 15, 24, 0.4) 0%, transparent 55%);
-      color: #f4efe6;
-      min-height: 100vh;
+        radial-gradient(circle at 18% 12%, rgba(76, 17, 36, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(16, 46, 36, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(62, 16, 30, 0.35) 0%, transparent 55%);
+      color: #f7f2ea;
     }
 
-    #particles-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
+    .stars-bg {
+      background-image:
+        radial-gradient(1.5px 1.5px at 24px 36px, rgba(246, 226, 179, 0.45), transparent),
+        radial-gradient(1px 1px at 80px 120px, rgba(232, 165, 181, 0.35), transparent),
+        radial-gradient(1.5px 1.5px at 160px 60px, rgba(255, 255, 255, 0.35), transparent),
+        radial-gradient(1px 1px at 240px 190px, rgba(229, 193, 123, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 310px 95px, rgba(255, 255, 255, 0.25), transparent);
+      background-size: 350px 240px;
     }
 
     .door-card {
-      position: relative;
-      background: linear-gradient(145deg, rgba(28, 10, 16, 0.85), rgba(16, 36, 29, 0.72));
-      border: 1px solid rgba(216, 176, 101, 0.22);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(10px);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.35s ease,
-                  box-shadow 0.35s ease;
+      background: linear-gradient(145deg, rgba(36, 11, 20, 0.72), rgba(15, 35, 29, 0.68));
+      border: 1px solid rgba(229, 193, 123, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
-
-    .door-card:hover {
+    .door-card:hover:not(.is-locked) {
       transform: translateY(-4px);
-      border-color: rgba(232, 205, 148, 0.65);
-      box-shadow: 0 16px 36px -10px rgba(194, 147, 66, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border-color: rgba(229, 193, 123, 0.65);
+      box-shadow: 0 14px 34px -10px rgba(229, 193, 123, 0.22);
+    }
+    .door-card.is-opened {
+      background: linear-gradient(145deg, rgba(46, 15, 26, 0.85), rgba(20, 48, 39, 0.82));
+      border-color: rgba(229, 193, 123, 0.48);
+    }
+    .door-card.is-locked {
+      background: linear-gradient(145deg, rgba(20, 11, 15, 0.78), rgba(11, 20, 18, 0.78));
+      border-color: rgba(255, 255, 255, 0.08);
+      opacity: 0.78;
+    }
+    .door-card.is-locked:hover {
+      border-color: rgba(232, 165, 181, 0.35);
+    }
+    .door-card.is-final {
+      background: linear-gradient(135deg, rgba(64, 16, 33, 0.85), rgba(20, 52, 42, 0.85));
+      border: 1px solid rgba(229, 193, 123, 0.55);
+      box-shadow: 0 0 30px rgba(229, 193, 123, 0.12);
     }
 
-    .door-card.opened {
-      background: linear-gradient(145deg, rgba(45, 15, 24, 0.92), rgba(25, 56, 45, 0.82));
-      border-color: rgba(216, 176, 101, 0.5);
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .door-final {
-      background: linear-gradient(135deg, rgba(74, 23, 38, 0.92) 0%, rgba(28, 10, 16, 0.95) 50%, rgba(16, 36, 29, 0.92) 100%);
-      border: 1.5px solid rgba(232, 205, 148, 0.55);
-      box-shadow: 0 14px 40px -8px rgba(194, 147, 66, 0.25), inset 0 0 24px rgba(216, 176, 101, 0.08);
-    }
-
-    .door-final:hover {
-      border-color: #f5e6c4;
-      box-shadow: 0 20px 48px -8px rgba(216, 176, 101, 0.38);
-    }
-
-    @keyframes modalReveal {
-      from {
-        opacity: 0;
-        transform: scale(0.95) translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    .modal-animate {
-      animation: modalReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes shakeError {
+    @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.38s ease-in-out;
     }
 
-    .shake-error {
-      animation: shakeError 0.38s ease-in-out;
+    .pin-box {
+      width: 3.15rem;
+      height: 3.65rem;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(229, 193, 123, 0.28);
+      border-bottom: 2.5px solid rgba(229, 193, 123, 0.55);
+      background: rgba(10, 7, 9, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #f6e2b3;
+      transition: all 0.2s ease;
+    }
+    .pin-box.is-active {
+      border-color: rgba(229, 193, 123, 0.85);
+      border-bottom-color: #e5c17b;
+      box-shadow: 0 0 18px rgba(229, 193, 123, 0.22);
+    }
+    .pin-box.is-filled {
+      background: rgba(229, 193, 123, 0.14);
+      border-color: rgba(229, 193, 123, 0.75);
+    }
+    .pin-box.is-error {
+      border-color: rgba(244, 63, 94, 0.85);
+      border-bottom-color: #fb7185;
+      color: #fda4af;
     }
 
     .keypad-btn {
-      background: rgba(28, 10, 16, 0.88);
-      border: 1px solid rgba(216, 176, 101, 0.28);
-      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      background: rgba(36, 11, 20, 0.58);
+      border: 1px solid rgba(229, 193, 123, 0.2);
+      transition: all 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
     }
-
     .keypad-btn:hover {
-      background: rgba(74, 23, 38, 0.92);
-      border-color: rgba(232, 205, 148, 0.65);
+      background: rgba(58, 18, 33, 0.85);
+      border-color: rgba(229, 193, 123, 0.55);
     }
-
     .keypad-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b090c;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #4a1726;
-      border-radius: 999px;
-    }
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #0a0709; }
+    ::-webkit-scrollbar-thumb { background: rgba(229, 193, 123, 0.35); border-radius: 999px; }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-wine-700 selection:text-gold-200">
+<body class="min-h-screen font-sans antialiased stars-bg selection:bg-gold/30 selection:text-goldLight">
 
-  <!-- Lienzo de partículas doradas -->
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- ========================================================================
-       PANTALLA DE BLOQUEO CON PIN (2908)
-       ======================================================================== -->
-  <section
-    id="pin-lock-screen"
-    class="fixed inset-0 z-40 overflow-y-auto p-4 bg-night/95 backdrop-blur-xl transition-opacity duration-500"
-    aria-label="Pantalla de acceso con PIN"
-  >
-    <div class="min-h-full flex items-center justify-center py-4">
-      <div
-        id="pin-card"
-        class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-wine-950/95 via-[#140a0e]/95 to-forest-950/95 border border-gold-400/35 shadow-2xl p-6 sm:p-8 text-center"
-      >
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-wine-900/80 border border-gold-400/25 text-gold-300 font-mono text-[11px] mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
-          <span>auth.verify(paola)</span>
+  <!-- PANTALLA DE BLOQUEO CON PIN -->
+  <section id="pin-lock-screen" class="min-h-screen w-full flex flex-col items-center justify-center px-4 py-8">
+    <div id="pin-card" class="w-full max-w-sm rounded-3xl border border-gold/30 bg-[#130a0f]/95 p-6 sm:p-8 shadow-2xl">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/25 bg-wine/60 text-goldLight/90 font-mono text-[11px] mb-3">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          <span>private_repo // access_locked</span>
         </div>
-
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-gold-200 mb-1.5">
-          Acceso Privado
-        </h2>
-        <p class="text-xs sm:text-sm text-stone-300/85 mb-5">
-          Ingresa nuestro PIN secreto para abrir los recuerdos
+        <h2 class="font-serif text-3xl text-cream font-semibold">Solo para tus ojos</h2>
+        <p class="text-cream/65 text-xs sm:text-sm mt-1.5 leading-relaxed">
+          Escribe el código secreto para desbloquear nuestros recuerdos.
         </p>
+      </div>
 
-        <!-- Casillas con línea visible + input táctil/teclado real -->
-        <div class="relative mb-2">
-          <input
-            id="pin-real-input"
-            type="tel"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="4"
-            autocomplete="off"
-            aria-label="Código PIN de acceso"
-            class="absolute inset-0 w-full h-full opacity-0 cursor-text z-10"
-          />
-          <div
-            id="pin-boxes"
-            class="relative z-0 flex items-center justify-center gap-3 pointer-events-none"
-          ></div>
-        </div>
+      <!-- Casillas visibles con línea inferior + input numérico táctil -->
+      <div class="relative mb-2">
+        <input
+          id="pin-real-input"
+          type="tel"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          autocomplete="one-time-code"
+          aria-label="Código PIN secreto"
+          class="absolute inset-0 w-full h-full opacity-0 z-10 cursor-pointer"
+        />
+        <div id="pin-boxes" class="flex items-center justify-center gap-3 pointer-events-none"></div>
+      </div>
 
-        <!-- Mensaje de error / estado -->
-        <p id="pin-feedback" class="min-h-[1.25rem] font-mono text-xs text-rose-300 mb-3"></p>
+      <!-- Mensaje de error / estado -->
+      <p id="pin-feedback" class="text-center font-mono text-xs text-rose-300/95 min-h-[2rem] mb-2 flex items-center justify-center px-2 leading-snug"></p>
 
-        <!-- Teclado numérico táctil -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-[260px] mx-auto select-none">
-          <button type="button" data-digit="1" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">1</button>
-          <button type="button" data-digit="2" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">2</button>
-          <button type="button" data-digit="3" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">3</button>
-          <button type="button" data-digit="4" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">4</button>
-          <button type="button" data-digit="5" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">5</button>
-          <button type="button" data-digit="6" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">6</button>
-          <button type="button" data-digit="7" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">7</button>
-          <button type="button" data-digit="8" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">8</button>
-          <button type="button" data-digit="9" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">9</button>
-          <button type="button" id="pin-clear" class="keypad-btn h-13 sm:h-14 rounded-2xl font-mono text-xs text-stone-400 hover:text-gold-200 cursor-pointer">CLR</button>
-          <button type="button" data-digit="0" class="keypad-btn h-13 sm:h-14 rounded-2xl font-serif text-2xl font-semibold text-gold-200 cursor-pointer">0</button>
-          <button type="button" id="pin-backspace" aria-label="Borrar dígito" class="keypad-btn h-13 sm:h-14 rounded-2xl flex items-center justify-center text-gold-300 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
-            </svg>
-          </button>
-        </div>
+      <!-- Teclado numérico táctil -->
+      <div id="pin-keypad" class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto mb-4">
+        <button type="button" data-digit="1" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">1</button>
+        <button type="button" data-digit="2" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">2</button>
+        <button type="button" data-digit="3" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">3</button>
+        <button type="button" data-digit="4" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">4</button>
+        <button type="button" data-digit="5" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">5</button>
+        <button type="button" data-digit="6" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">6</button>
+        <button type="button" data-digit="7" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">7</button>
+        <button type="button" data-digit="8" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">8</button>
+        <button type="button" data-digit="9" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">9</button>
+        <button type="button" id="pin-clear" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-xs text-cream/60">Borrar</button>
+        <button type="button" data-digit="0" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-lg text-cream">0</button>
+        <button type="button" id="pin-back" class="keypad-btn h-13 py-2.5 rounded-2xl font-mono text-base text-goldLight" aria-label="Retroceder">⌫</button>
+      </div>
 
-        <!-- Botón explícito para desbloquear -->
-        <div class="max-w-[260px] mx-auto mt-4">
-          <button
-            type="button"
-            id="btn-pin-submit"
-            class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-wine-800 via-wine-700 to-forest-800 hover:from-wine-700 hover:to-forest-700 border border-gold-300/50 text-gold-200 font-mono text-xs sm:text-sm font-medium tracking-wide shadow-lg active:scale-[0.98] transition cursor-pointer"
-          >
-            Desbloquear / Entrar →
-          </button>
-        </div>
+      <!-- Botón explícito de acceso -->
+      <button
+        type="button"
+        id="pin-submit-btn"
+        class="w-full max-w-[260px] mx-auto block py-3 rounded-2xl bg-gold/20 hover:bg-gold/30 border border-gold/50 text-goldLight font-mono text-xs tracking-wide transition cursor-pointer"
+      >
+        Desbloquear / Entrar →
+      </button>
 
-        <!-- Pie del bloqueo con botón de pista -->
-        <div class="mt-5 pt-4 border-t border-gold-400/15 flex items-center justify-between text-[11px] font-mono text-stone-400">
-          <span>// Buenos Aires ↔ Tú</span>
-          <button
-            type="button"
-            id="btn-pin-hint"
-            aria-expanded="false"
-            class="text-gold-300/90 hover:text-gold-200 underline underline-offset-2 cursor-pointer"
-          >
-            ¿Pista?
-          </button>
-        </div>
-
-        <!-- Caja desplegable de pista -->
-        <div
-          id="pin-hint-box"
-          class="hidden mt-3 p-3 rounded-xl bg-wine-900/70 border border-gold-400/30 text-gold-200 font-mono text-xs text-left leading-relaxed"
-        >
-          Pista: El comienzo oficial de nuestra historia.
-        </div>
+      <!-- Pie con pista interactiva -->
+      <div class="mt-5 pt-3.5 border-t border-gold/15 flex items-center justify-between text-[11px] font-mono text-cream/50">
+        <span>// Buenos Aires ↔ Tú</span>
+        <button type="button" id="pin-hint-btn" class="text-goldLight/90 hover:text-gold underline underline-offset-4 cursor-pointer">
+          ¿Pista?
+        </button>
+      </div>
+      <div id="pin-hint-box" class="hidden mt-3 rounded-xl border border-gold/25 bg-wine/50 px-3 py-2 text-center font-mono text-xs text-goldLight">
+        Pista: El comienzo oficial de nuestra historia.
       </div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       CONTENIDO PRINCIPAL DEL CALENDARIO DE ADVIENTO
-       ======================================================================== -->
-  <div id="main-app" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-
-    <!-- Encabezado -->
-    <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-950/80 border border-gold-400/25 text-gold-300 font-mono text-xs sm:text-sm mb-5 shadow-sm">
+  <!-- CONTENIDO PRINCIPAL DEL CALENDARIO (se muestra tras desbloquear) -->
+  <div id="calendar-app" class="hidden w-full">
+    <header class="max-w-5xl mx-auto px-5 pt-10 pb-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/25 bg-wine/50 text-goldLight/90 font-mono text-xs mb-5">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>git log --author="De: mi Pa: Tu 🩷" --since="Nov 2013"</span>
       </div>
 
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-gold-200 leading-tight mb-4">
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-cream leading-tight">
         Doce Recuerdos &amp; Una Promesa
       </h1>
 
-      <p class="text-stone-300/90 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
-        Cada casilla guarda un fragmento de cómo pasamos de un tweet en 2013 a nuestras tardes en Buenos Aires... y todo lo que nos falta por vivir. <span class="text-gold-200 font-medium">Con la pista de cada día, ¿adivinas qué foto o captura se esconde detrás? 👀</span>
+      <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-cream/75 leading-relaxed">
+        Cada casilla guarda un fragmento de cómo pasamos de un tweet en 2013 a nuestras tardes en Buenos Aires… y todo lo que nos falta por vivir.
+        <span class="block mt-2 text-goldLight/95 font-medium">
+          Con la pista de cada día, ¿adivinas qué foto o captura se esconde detrás? 👀
+        </span>
       </p>
 
-      <!-- Barra de progreso -->
-      <div class="mt-6 max-w-sm mx-auto space-y-2">
-        <div class="flex justify-between items-center font-mono text-xs text-gold-300/85">
-          <span>// recuerdos_desbloqueados</span>
-          <span id="progress-text">0 / 13</span>
+      <!-- Barra de progreso + Marcador de aciertos -->
+      <div class="mt-6 max-w-md mx-auto space-y-2.5">
+        <div>
+          <div class="flex items-center justify-between text-xs font-mono text-goldLight/80 mb-1.5">
+            <span>// recuerdos_desbloqueados</span>
+            <span id="progress-text">0 / 13</span>
+          </div>
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-blush via-gold to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
         </div>
-        <div class="w-full h-1.5 bg-wine-950 rounded-full overflow-hidden border border-gold-400/20">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-wine-500 via-gold-400 to-gold-200 transition-all duration-500 rounded-full" style="width: 0%"></div>
-        </div>
-        <div class="flex justify-between items-center font-mono text-[11px] text-emerald-300/85 pt-0.5">
+
+        <div class="flex items-center justify-between text-xs font-mono text-emerald-300/90 pt-0.5">
           <span>// aciertos_memoria</span>
           <span id="guess-score-text">0 / 12</span>
         </div>
       </div>
     </header>
 
-    <!-- Cuadrícula del Calendario (12 días + BONUS) -->
-    <main>
-      <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
-    </main>
+    <main class="max-w-5xl mx-auto px-5 pb-16">
+      <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
 
-    <!-- Pie de página -->
-    <footer class="mt-14 pt-8 border-t border-gold-400/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-      <div class="font-mono text-center sm:text-left">
-        <span class="text-gold-400/80">/*</span> Hecho con cariño para ti • Edición Especial <span class="text-gold-400/80">*/</span>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <button
-          id="btn-unlock-all"
-          type="button"
-          class="px-3.5 py-2 rounded-xl bg-forest-900/80 hover:bg-forest-800 text-gold-200 border border-gold-400/25 font-mono text-xs transition cursor-pointer"
-        >
-          unlockAll() // Vista previa
-        </button>
-        <button
-          id="btn-reset"
-          type="button"
-          class="px-3.5 py-2 rounded-xl bg-wine-950/80 hover:bg-wine-900 text-stone-300 border border-wine-700/40 font-mono text-xs transition cursor-pointer"
-        >
-          resetState() // Cerrar puertas
-        </button>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ========================================================================
-       MODAL PARA CADA RECUERDO Y BONUS
-       ======================================================================== -->
-  <div
-    id="memory-modal"
-    class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-md"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div id="modal-backdrop-wrapper" class="min-h-full flex items-center justify-center p-2.5 sm:p-6">
-      <div
-        id="modal-container"
-        class="modal-animate relative w-full max-w-xl my-auto rounded-2xl bg-gradient-to-b from-wine-950 via-[#140b0f] to-forest-950 border border-gold-400/40 shadow-2xl p-4 sm:p-7 text-stone-100"
-      >
-        <!-- Barra superior del modal -->
-        <div class="flex items-center justify-between gap-2 pb-4 border-b border-gold-400/20">
-          <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-gold-300">
-            <span id="modal-tag" class="px-2.5 py-1 rounded-lg bg-wine-900/90 border border-gold-400/25">
-              // commit #01
-            </span>
-            <span id="modal-date" class="text-stone-400">17 Nov 2013</span>
+      <!-- Pie de página (controles de prueba visibles solo con PIN 9999) -->
+      <footer class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/55 font-mono">
+        <div class="flex items-center gap-2">
+          <span>// Hecho con código, cariño y ganas de volver a abrazarte.</span>
+          <span id="test-mode-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px]">
+            MODO PRUEBA
+          </span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div id="test-controls" class="hidden items-center gap-4">
+            <button id="btn-open-all" type="button" class="hover:text-gold transition underline underline-offset-4 cursor-pointer">
+              Abrir todos (vista previa)
+            </button>
+            <button id="btn-reset" type="button" class="hover:text-blush transition underline underline-offset-4 cursor-pointer">
+              Reiniciar calendario
+            </button>
           </div>
-
-          <button
-            id="btn-close-modal"
-            type="button"
-            aria-label="Cerrar ventana"
-            class="p-2 rounded-xl bg-wine-900/60 hover:bg-wine-800 text-gold-200 border border-gold-400/20 transition cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+          <button id="btn-lock-again" type="button" class="hover:text-goldLight transition underline underline-offset-4 cursor-pointer">
+            Bloquear 🔒
           </button>
         </div>
+      </footer>
+    </main>
+  </div>
 
-        <!-- Cuerpo dinámico -->
-        <div id="modal-body" class="mt-5"></div>
+  <!-- Aviso flotante cómplice cuando toca un día antes de fecha -->
+  <div
+    id="locked-toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[92%] rounded-2xl border border-gold/45 bg-[#1b0c13]/95 backdrop-blur-md px-4 py-3.5 text-center shadow-2xl"
+  >
+    <p id="locked-toast-title" class="font-mono text-xs text-goldLight mb-1"></p>
+    <p id="locked-toast-msg" class="text-xs sm:text-sm text-cream/90 leading-snug"></p>
+  </div>
 
-        <!-- Navegación entre recuerdos -->
-        <div class="mt-6 pt-4 border-t border-gold-400/20 flex items-center justify-between gap-3">
-          <button
-            id="btn-prev-day"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-wine-900/70 hover:bg-wine-800 disabled:opacity-35 disabled:pointer-events-none text-gold-200 font-mono text-xs transition cursor-pointer"
-          >
-            <span>←</span>
-            <span>Anterior</span>
-          </button>
-
-          <span id="modal-counter" class="font-mono text-xs text-stone-400">Día 1 de 12</span>
-
-          <button
-            id="btn-next-day"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-wine-900/70 hover:bg-wine-800 disabled:opacity-35 disabled:pointer-events-none text-gold-200 font-mono text-xs transition cursor-pointer"
-          >
-            <span>Siguiente</span>
-            <span>→</span>
-          </button>
+  <!-- MODAL PARA CADA RECUERDO -->
+  <div id="memory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div id="modal-box" class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl border border-gold/35 bg-[#120a0e] shadow-2xl animate-modal">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#120a0e]/95 backdrop-blur border-b border-gold/15">
+        <div class="flex items-center gap-2.5 font-mono text-xs">
+          <span id="modal-badge" class="px-2.5 py-0.5 rounded-md bg-gold/15 text-gold border border-gold/30">commit #01</span>
+          <span id="modal-date" class="text-cream/65">17 Nov 2013</span>
         </div>
+        <button id="btn-close-modal" type="button" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-cream/70 hover:text-white hover:border-gold/50 transition cursor-pointer" aria-label="Cerrar">
+          ✕
+        </button>
+      </div>
+
+      <div id="modal-content" class="p-4 sm:p-6"></div>
+
+      <div class="px-4 sm:px-6 py-3.5 bg-black/35 border-t border-gold/15 flex items-center justify-between text-xs font-mono">
+        <button id="btn-prev" type="button" class="px-3 py-1.5 rounded-lg border border-white/15 text-cream/75 hover:border-gold/50 hover:text-gold transition cursor-pointer">
+          ← Anterior
+        </button>
+        <span id="modal-counter" class="text-cream/45">1 / 13</span>
+        <button id="btn-next" type="button" class="px-3 py-1.5 rounded-lg border border-white/15 text-cream/75 hover:border-gold/50 hover:text-gold transition cursor-pointer">
+          Siguiente →
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Visor a pantalla completa (Lightbox) -->
-  <div
-    id="lightbox-modal"
-    class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-black/95 p-3 sm:p-6"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="w-full max-w-4xl flex items-center justify-between pb-3 text-xs font-mono text-gold-200">
-      <span id="lightbox-caption" class="truncate pr-4">Vista ampliada</span>
-      <button
-        id="btn-close-lightbox"
-        type="button"
-        class="px-3.5 py-1.5 rounded-xl bg-wine-900 hover:bg-wine-800 border border-gold-400/35 text-gold-200 shrink-0 cursor-pointer"
-      >
-        Cerrar zoom ✕
-      </button>
-    </div>
-    <div class="flex-1 w-full flex items-center justify-center overflow-auto">
-      <img
-        id="lightbox-img"
-        src=""
-        alt="Recuerdo ampliado"
-        class="max-w-full max-h-[85vh] w-auto h-auto object-contain rounded-xl shadow-2xl"
-      />
-    </div>
+  <!-- VISOR A PANTALLA COMPLETA (LIGHTBOX) -->
+  <div id="image-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 p-3 sm:p-6">
+    <button id="btn-close-lightbox" type="button" class="fixed top-4 right-4 z-[70] px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-mono text-xs border border-white/20 transition cursor-pointer">
+      ✕ Cerrar zoom
+    </button>
+    <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" />
   </div>
-
-  <!-- Notificación sutil -->
-  <div
-    id="toast"
-    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-xl bg-forest-900 border border-gold-400/40 text-gold-200 font-mono text-xs shadow-lg"
-  ></div>
 
   <script>
-    /**
-     * ============================================================================
-     * 1. CONFIGURACIÓN DEL PIN DE ACCESO
-     * ============================================================================
-     */
-    const ACCESS_PIN = "2908";
+    // =========================================================
+    // CONFIGURACIÓN DE PINES Y FECHAS
+    // =========================================================
+    const ACCESS_PIN = "2908"; // PIN oficial para ella
+    const TEST_PIN   = "9999"; // PIN de modo prueba (abre todos los días)
+    const PIN_LENGTH = ACCESS_PIN.length;
 
-    /**
-     * ============================================================================
-     * 2. CONFIGURACIÓN DE LOS 12 RECUERDOS + BONUS
-     * ============================================================================
-     */
-    const MEMORIES = [
+    // Cronograma real: Día 01 = 13 Dic 2026 ... Día 12 y BONUS = 24 Dic 2026
+    const SCHEDULE_YEAR  = 2026;
+    const SCHEDULE_MONTH = 11; // 11 = Diciembre en JavaScript (0-indexed)
+    const START_DAY      = 13; // Día 01 se desbloquea el 13 de diciembre
+
+    const WRONG_PIN_MESSAGES = [
+      "Mmm… ese no es nuestro código, intenta otra vez 🙈",
+      "Casi, pero no. Piensa en nuestra fecha especial 🩷",
+      "Nop, código incorrecto… ¡pista abajo si la necesitas! ✨",
+      "Sigue intentando, bebé, tú te sabes este número 😉"
+    ];
+
+    const EARLY_CLICK_MESSAGES = [
+      "Tranquila, curiosa 👀 Este recuerdo todavía está envuelto.",
+      "Ey, sin hacer trampa… cada día tiene su propia magia ✨",
+      "¡Ni aunque insistas muchas veces se abre antes! Paciencia, bebé 🙈",
+      "Guarda esa emoción, que este recuerdo espera su turno 🩷",
+      "Si lo abres antes de tiempo pierde el suspenso… ya casi llega 😉"
+    ];
+
+    // =========================================================
+    // DATOS DE LOS 12 RECUERDOS + BONUS FINAL
+    // =========================================================
+    const memories = [
       {
         day: 1,
-        codeTag: "commit #01",
-        dateLabel: "17 Nov 2013",
-        shortLabel: "2013 • Twitter",
-        hint: "Muñeca",
-        yesReaction: "¡Qué memoria tan absurda tienes! De verdad te acordaste de aquel tweet de 2013 🩷",
-        noReaction: "¡Ja! Te agarré desprevenida con el archivo histórico de Twitter 😉",
+        unlockDay: 13,
+        dateLabel: "13 Dic • 17 Nov 2013",
+        commit: "commit #01",
+        clue: "Muñeca",
         title: "El origen de todo",
-        text: "Todo empezó entre Twitter, Friends y un tweet de 2013 donde ya bromeábamos con hacernos un tatuaje en la muñeca… sin tener idea de la historia tan real que estábamos empezando a escribir.",
-        fileName: "todo comenzo por twitter y friends.jpg",
-        imgSrc: "fotos/todo comenzo por twitter y friends.jpg"
+        image: "fotos/todo comenzo por twitter y friends.jpg",
+        caption: "Todo empezó entre Twitter, Friends y un tweet de 2013 donde ya bromeábamos con hacernos un tatuaje en la muñeca… sin tener idea de la historia tan real que estábamos empezando a escribir.",
+        guessedYesReply: "¡Memoria de elefante! 🐘✨ Desde ese tweet de 2013 ya estábamos destinadas.",
+        guessedNoReply: "¡Te agarré desprevenida! 🙈 ¿Te acordabas de esa broma del tatuaje en la muñeca?"
       },
       {
         day: 2,
-        codeTag: "commit #02",
-        dateLabel: "04 May 2025",
-        shortLabel: "04 May 2025",
-        hint: "Chalequeo",
-        yesReaction: "Sabía que esa descripción tampoco se te había olvidado a ti 🫶🏽",
-        noReaction: "¡Te despisté con la pista del chalequeo! Pero esa noche cambió todo 😘",
+        unlockDay: 14,
+        dateLabel: "14 Dic • 04 May 2025",
+        commit: "commit #02",
+        clue: "Chalequeo",
         title: "Cuando me viste de verdad",
-        text: "Un 4 de mayo me describiste de una forma tan hermosa que no pude dejar de pensar en tus palabras durante muchísimo tiempo. Ya había algo pero empezó a despertar.",
-        fileName: "un 4 de mayo de 2025 me describiste de una manera tan hermosa, que no pude dejar de pensar en eso en mucho tiempo.jpg",
-        imgSrc: "fotos/un 4 de mayo de 2025 me describiste de una manera tan hermosa, que no pude dejar de pensar en eso en mucho tiempo.jpg"
+        image: "fotos/un 4 de mayo de 2025 me describiste de una manera tan hermosa, que no pude dejar de pensar en eso en mucho tiempo.jpg",
+        caption: "Un 4 de mayo me describiste de una forma tan hermosa que no pude dejar de pensar en tus palabras durante muchísimo tiempo. Ya había algo pero empezó a despertar.",
+        guessedYesReply: "¡Sabía que esa noche tampoco se te olvidó! 🩷 Tus palabras se me quedaron grabadas.",
+        guessedNoReply: "Una pista de una sola palabra no era fácil 😜 Pero esa noche marcó un antes y un después."
       },
       {
         day: 3,
-        codeTag: "commit #03",
-        dateLabel: "28 Jun 2025",
-        shortLabel: "28 Jun 2025",
-        hint: "Reto",
-        yesReaction: "¡Acertaste! Y por cierto, sigo esperando cobrar mi premio completo 😉🩷",
-        noReaction: "¡Punto para mí! Ni te acordabas de tu propio 'caso hipotético' 🙈",
+        unlockDay: 15,
+        dateLabel: "15 Dic • 28 Jun 2025",
+        commit: "commit #03",
+        clue: "Reto",
         title: "El premio mayor",
-        text: "En junio dijiste que tu \"premio final\" (en caso hipotético) sería que me enamorara de ti. ¿Lo sigues considerando así? Porque yo siento que me gané la lotería.",
-        fileName: "en junio 2025 dijiste que sería un premio si me enamorara de ti, sigues considerandolo así, porque yo me gane la loteria.jpg",
-        imgSrc: "fotos/en junio 2025 dijiste que sería un premio si me enamorara de ti, sigues considerandolo así, porque yo me gane la loteria.jpg"
+        image: "fotos/en junio 2025 dijiste que sería un premio si me enamorara de ti, sigues considerandolo así, porque yo me gane la loteria.jpg",
+        caption: "En junio dijiste que tu “premio final” (en caso hipotético) sería que me enamorara de ti. ¿Lo sigues considerando así? Porque yo siento que me gané la lotería.",
+        guessedYesReply: "¡Bingo! 🎯 Y al final el verdadero premio mayor me lo terminé llevando yo.",
+        guessedNoReply: "¡Sorpresa! 😉 Ese 'caso hipotético' tuyo terminó haciéndose 100% realidad."
       },
       {
         day: 4,
-        codeTag: "commit #04",
-        dateLabel: "Agosto 2025 → 2026",
-        shortLabel: "Agostos",
-        hint: "Disparejo",
-        yesReaction: "¡Ese corazón disparejo de AutoCAD es inolvidable! Le atinaste de una ✨",
-        noReaction: "¡No era tan fácil con una sola palabra! Pero qué buen agosto el nuestro 🩷",
+        unlockDay: 16,
+        dateLabel: "16 Dic • Agosto",
+        commit: "commit #04",
+        clue: "Disparejo",
         title: "Agostos con historia",
-        text: "Los agostos siempre son bonitos: en 2025 me hacías un corazón disparejo en AutoCAD y apenas un año después ya nos estábamos dando besos en Buenos Aires.",
-        fileName: "Los agostos son bonitos en 2025 me hacias un corazón en autocad y en 2026 nos estábamos dando besos en buenos aires.jpg",
-        imgSrc: "fotos/Los agostos son bonitos en 2025 me hacias un corazón en autocad y en 2026 nos estábamos dando besos en buenos aires.jpg"
+        image: "fotos/Los agostos son bonitos en 2025 me hacias un corazón en autocad y en 2026 nos estábamos dando besos en buenos aires.jpg",
+        caption: "Los agostos siempre son bonitos: en 2025 me hacías un corazón disparejo en AutoCAD y apenas un año después ya nos estábamos dando besos en Buenos Aires.",
+        guessedYesReply: "¡Exacto! 📐💛 De tu corazón en AutoCAD a caminar juntas por Buenos Aires.",
+        guessedNoReply: "¡Era tu obra maestra en AutoCAD! 😂 El corazón más disparejo y bonito de todos."
       },
       {
         day: 5,
-        codeTag: "commit #05",
-        dateLabel: "Buenos Aires",
-        shortLabel: "Obelisco • BA",
-        hint: "Desprevenida",
-        yesReaction: "¡Me tienes súper pillada con mis fotos robadas frente al Obelisco! 😘",
-        noReaction: "¡Exacto, estabas tan desprevenida que ni sabías cuál foto era! 🙈",
+        unlockDay: 17,
+        dateLabel: "17 Dic • Buenos Aires",
+        commit: "commit #05",
+        clue: "Desprevenida",
         title: "Mi vista favorita",
-        text: "Mil fotos te tomaré desprevenida solo para que algún día puedas verte exactamente como yo te veo.",
-        fileName: "mil fotos te tomaré desprevenida para que puedas verte como yo te veo.jpg",
-        imgSrc: "fotos/mil fotos te tomaré desprevenida para que puedas verte como yo te veo.jpg"
+        image: "fotos/mil fotos te tomaré desprevenida para que puedas verte como yo te veo.jpg",
+        caption: "Mil fotos te tomaré desprevenida solo para que algún día puedas verte exactamente como yo te veo.",
+        guessedYesReply: "¡Le atinaste! 📸 Es que así, sin posar, es como más me gusta verte.",
+        guessedNoReply: "Normal que no la vieras venir si estabas desprevenida 😌 Mi vista favorita."
       },
       {
         day: 6,
-        codeTag: "commit #06",
-        dateLabel: "El Ateneo • BA",
-        shortLabel: "Tu sonrisa",
-        hint: "Librería",
-        yesReaction: "¡Obvio que la adivinaste! Esa sonrisa en El Ateneo es de mis favoritas 🩷",
-        noReaction: "¡Sorpresa! Aunque con esa sonrisa imposible no querer volver ahí contigo ✨",
+        unlockDay: 18,
+        dateLabel: "18 Dic • Buenos Aires",
+        commit: "commit #06",
+        clue: "Librería",
         title: "Tu sonrisa",
-        text: "Te acompañaré siempre que me lo permitas; verte sonreír así es mi mayor deleite.",
-        fileName: "te acompañare siempre que me permitas, verte sonreir es mi deleite.jpg",
-        imgSrc: "fotos/te acompañare siempre que me permitas, verte sonreir es mi deleite.jpg"
+        image: "fotos/te acompañare siempre que me permitas, verte sonreir es mi deleite.jpg",
+        caption: "Te acompañaré siempre que me lo permitas; verte sonreír así es mi mayor deleite.",
+        guessedYesReply: "¡Sí! 📚✨ Esa sonrisa tuya en El Ateneo ilumina cualquier lugar.",
+        guessedNoReply: "¡Esa tarde entre libros! 📖 Ver esa sonrisa tuya fue de mis momentos favoritos del viaje."
       },
       {
         day: 7,
-        codeTag: "commit #07",
-        dateLabel: "Noche de Concierto",
-        shortLabel: "Concierto",
-        hint: "Garganta",
-        yesReaction: "¡Conexión total! Todavía me acuerdo de cómo cantamos esa noche 🎶🩷",
-        noReaction: "¡Te confundí con 'Garganta'! Pero qué noche tan brutal vivimos juntas 🔥",
+        unlockDay: 19,
+        dateLabel: "19 Dic • Buenos Aires",
+        commit: "commit #07",
+        clue: "Garganta",
         title: "A todo pulmón",
-        text: "Por muchos más conciertos juntas y noches coreando nuestras canciones a todo pulmón.",
-        fileName: "por mas conciertos y corear canciones a todo pulmon.jpg",
-        imgSrc: "fotos/por mas conciertos y corear canciones a todo pulmon.jpg"
+        image: "fotos/por mas conciertos y corear canciones a todo pulmon.jpg",
+        caption: "Por muchos más conciertos juntas y noches coreando nuestras canciones a todo pulmón.",
+        guessedYesReply: "¡Acertaste! 🎶🎤 Ya estoy contando los días para el próximo concierto juntas.",
+        guessedNoReply: "¡Casi nos quedamos sin voz esa noche! 🎶 Qué recuerdo tan brutal."
       },
       {
         day: 8,
-        codeTag: "commit #08",
-        dateLabel: "Buenos Aires",
-        shortLabel: "Cómplices",
-        hint: "Reflejo",
-        yesReaction: "¡Qué buena vista! De una reconociste nuestro espejo deformante 😂🩷",
-        noReaction: "¡Ja, te agarré! Nadie adivina fácil esa foto tan épica en el espejo 🙈",
+        unlockDay: 20,
+        dateLabel: "20 Dic • Buenos Aires",
+        commit: "commit #08",
+        clue: "Reflejo",
         title: "Cómplice de todo",
-        text: "Agradezco infinito que siempre me sigas el ritmo y me acompañes en cada evento y locura que se me ocurre.",
-        fileName: "agradezco que siempre me acompañes en cualquier evento y locura que se me ocurra.jpg",
-        imgSrc: "fotos/agradezco que siempre me acompañes en cualquier evento y locura que se me ocurra.jpg"
+        image: "fotos/agradezco que siempre me acompañes en cualquier evento y locura que se me ocurra.jpg",
+        caption: "Agradezco infinito que siempre me sigas el ritmo y me acompañes en cada evento y locura que se me ocurre.",
+        guessedYesReply: "¡Qué ojo! 🪞😂 Ni los espejos deformes nos quitan lo bien que la pasamos.",
+        guessedNoReply: "¡Jajaja, te despisté con esa pista! 🪞 Pero qué bien nos vemos hasta estiradas."
       },
       {
         day: 9,
-        codeTag: "commit #09",
-        dateLabel: "Buenos Aires",
-        shortLabel: "Cada día",
-        hint: "Elección",
-        yesReaction: "¡Telepatía pura, bebé! Sabías exactamente cuál selfie era 🫶🏽",
-        noReaction: "¡No importa si no la adivinaste, lo importante es que te sigo eligiendo! 🩷",
+        unlockDay: 21,
+        dateLabel: "21 Dic • Buenos Aires",
+        commit: "commit #09",
+        clue: "Elección",
         title: "Mi elección diaria",
-        text: "No me arrepiento ni un solo segundo de elegirte cada día.",
-        fileName: "No me arrepiento de elegirte cada dia.jpg",
-        imgSrc: "fotos/No me arrepiento de elegirte cada dia.jpg"
+        image: "fotos/No me arrepiento de elegirte cada dia.jpg",
+        caption: "No me arrepiento ni un solo segundo de elegirte cada día.",
+        guessedYesReply: "¡Así es! 🩷 Hoy, mañana y cada día te volvería a elegir sin dudarlo.",
+        guessedNoReply: "Era difícil adivinar con una palabra, pero la respuesta siempre es la misma: tú 🩷"
       },
       {
         day: 10,
-        codeTag: "commit #10",
-        dateLabel: "Buenos Aires",
-        shortLabel: "Tu mirada",
-        hint: "Mirada",
-        yesReaction: "¡Acertaste! Se nota demasiado cómo te estaba mirando ahí 😍",
-        noReaction: "¡Te tomé por sorpresa! Aunque esa mirada mía hacia ti no engaña a nadie 😉",
+        unlockDay: 22,
+        dateLabel: "22 Dic • Buenos Aires",
+        commit: "commit #10",
+        clue: "Mirada",
         title: "Perderme en ti",
-        text: "Mis ojos siempre encuentran la manera de perderse en tu mirada.",
-        fileName: "mis ojos siempre se pierden en tu mirada.jpg",
-        imgSrc: "fotos/mis ojos siempre se pierden en tu mirada.jpg"
+        image: "fotos/mis ojos siempre se pierden en tu mirada.jpg",
+        caption: "Mis ojos siempre encuentran la manera de perderse en tu mirada.",
+        guessedYesReply: "¡Adivinaste! 👀✨ Me delata la cara con la que te miro en esa foto.",
+        guessedNoReply: "Mira cómo te estaba viendo ahí… imposible disimularlo 🥹🩷"
       },
       {
         day: 11,
-        codeTag: "commit #11",
-        dateLabel: "Aeropuerto de Ezeiza",
-        shortLabel: "Ezeiza • Promesa",
-        hint: "Despedida",
-        yesReaction: "¡Sí! Y lo mejor es que ese 'hasta pronto' en Ezeiza tiene fecha de regreso ✈️🩷",
-        noReaction: "¡Te despisté! Pero esa promesa en el aeropuerto sigue más firme que nunca 🫶🏽",
+        unlockDay: 23,
+        dateLabel: "23 Dic • Ezeiza",
+        commit: "commit #11",
+        clue: "Despedida",
         title: "Nuestra promesa",
-        text: "Puede que no sea nuestra mejor foto, pero ahí mismo prometimos volver a estar juntas… y lo vamos a cumplir.",
-        fileName: "no es nuestra mejor foto, pero prometimos volver a estar juntas y lo haremos.jpg",
-        imgSrc: "fotos/no es nuestra mejor foto, pero prometimos volver a estar juntas y lo haremos.jpg"
+        image: "fotos/no es nuestra mejor foto, pero prometimos volver a estar juntas y lo haremos.jpg",
+        caption: "Puede que no sea nuestra mejor foto, pero ahí mismo prometimos volver a estar juntas… y lo vamos a cumplir.",
+        guessedYesReply: "¡La tienes clarísima! ✈️ Esa promesa en Ezeiza sigue intacta.",
+        guessedNoReply: "Ese abrazo antes de volar… nos debemos la revancha muy pronto ✈️🩷"
       },
       {
         day: 12,
-        codeTag: "commit #12",
-        dateLabel: "27 Sep 2026",
-        shortLabel: "27 Sep 2026",
-        hint: "Versos",
-        yesReaction: "¡Sabía que esos versos los llevas tatuados en la memoria igual que yo! 🩷",
-        noReaction: "¡Sorpresa literaria! Pero cada palabra de ese poema sigue siendo mi promesa ✨",
+        unlockDay: 24,
+        dateLabel: "24 Dic • 27 Sep 2026",
+        commit: "commit #12",
+        clue: "Versos",
         title: "Lo más real",
-        text: "Espérame y volveré. Es la promesa más real que te ofrezco.",
-        fileName: "esperame y volvere, es lo más real que te ofrezco.jpg",
-        imgSrc: "fotos/esperame y volvere, es lo más real que te ofrezco.jpg"
+        image: "fotos/esperame y volvere, es lo más real que te ofrezco.jpg",
+        caption: "Espérame y volveré. Es la promesa más real que te ofrezco.",
+        guessedYesReply: "¡Exacto! 📜 «Volveré desafiando todas las muertes». Es mi promesa más real.",
+        guessedNoReply: "Esos versos lo dicen todo por mí… espérame, que volveré 🩷"
       },
       {
         day: 13,
-        isFinal: true,
-        codeTag: "bonus_track • 24/25 Dic",
-        dateLabel: "Para ti, mi amor",
-        shortLabel: "Carta & Canción",
-        title: "Para mi persona favorita",
-        letterParagraphs: [
-          "Mi amor, entre debates interminables de series y películas, anécdotas, día a día, hasta ponernos de acuerdo de en dónde dormiremos, y yo sacándote la piedra con la historia de aquel primer beso en el que según yo me rechazaste y según tú solo te tomé por sorpresa… solo quería recordarte lo feliz que me hace coincidir contigo en esta vida.",
-          "Eres mi persona favorita, bebé🫶🏽"
-        ],
-        spotifyEmbedUrl: "https://open.spotify.com/embed/track/5o6Ydp2XdrOSNcRNYGKN1V?utm_source=generator&theme=0",
-        spotifyDirectUrl: "https://open.spotify.com/intl-es/track/5o6Ydp2XdrOSNcRNYGKN1V"
+        unlockDay: 24,
+        isBonus: true,
+        dateLabel: "24 Dic • Edición Especial",
+        commit: "bonus_track",
+        clue: "Cierre",
+        title: "BONUS: Carta & Canción",
+        isFinal: true
       }
     ];
 
-    // Estado en memoria y almacenamiento seguro
-    const STORAGE_KEY = "paola_advent_opened_v2";
-    const GUESS_STORAGE_KEY = "paola_advent_guesses_v1";
-    const PIN_SESSION_KEY = "paola_advent_unlocked_v2";
-    let openedDays = new Set();
-    let dayGuesses = {};
-    let currentModalIndex = 0;
-    const tempImageOverrides = {};
+    // =========================================================
+    // ESTADO GLOBAL
+    // =========================================================
+    const STORAGE_KEY  = "paola_advent_opened_v3";
+    const GUESSES_KEY  = "paola_advent_guesses_v3";
+    const SESSION_KEY  = "paola_advent_session_role_v3"; // "user" | "test"
 
-    function loadOpenedState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) {
-            openedDays = new Set(parsed);
-          }
-        }
-        const savedGuesses = localStorage.getItem(GUESS_STORAGE_KEY);
-        if (savedGuesses) {
-          const parsedGuesses = JSON.parse(savedGuesses);
-          if (parsedGuesses && typeof parsedGuesses === "object") {
-            dayGuesses = parsedGuesses;
-          }
-        }
-      } catch (e) {
-        openedDays = new Set();
-        dayGuesses = {};
-      }
+    let openedDays  = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let userGuesses = JSON.parse(localStorage.getItem(GUESSES_KEY) || "{}");
+    let currentIndex = 0;
+    let customImageMap = {};
+    let wrongAttempts = 0;
+    let earlyClickCount = 0;
+    let toastTimer = null;
+
+    function getSessionRole() {
+      return sessionStorage.getItem(SESSION_KEY) || "";
     }
 
-    function saveOpenedState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays]));
-      } catch (e) {}
+    function isTestMode() {
+      return getSessionRole() === "test";
     }
 
-    function saveGuessesState() {
-      try {
-        localStorage.setItem(GUESS_STORAGE_KEY, JSON.stringify(dayGuesses));
-      } catch (e) {}
+    // Valida si un recuerdo ya puede abrirse según la fecha actual
+    function isDayUnlockedByDate(item) {
+      if (isTestMode()) return true;
+      const now = new Date();
+      const unlockDate = new Date(SCHEDULE_YEAR, SCHEDULE_MONTH, item.unlockDay, 0, 0, 0);
+      return now >= unlockDate;
     }
 
-    function getGuessStats() {
-      let guessedCount = 0;
-      let answeredCount = 0;
-      for (let d = 1; d <= 12; d++) {
-        if (dayGuesses[d] === "yes") {
-          guessedCount++;
-          answeredCount++;
-        } else if (dayGuesses[d] === "no") {
-          answeredCount++;
-        }
-      }
-      return { guessedCount, answeredCount };
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.remove("opacity-0", "translate-y-3");
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-3");
-      }, 2600);
-    }
-
-    /**
-     * ============================================================================
-     * 3. LÓGICA DE LA PANTALLA DE BLOQUEO CON PIN (2908)
-     * ============================================================================
-     */
+    // =========================================================
+    // LÓGICA DE BLOQUEO CON DOBLE PIN (2908 vs 9999)
+    // =========================================================
     function initPinLock() {
       const lockScreen = document.getElementById("pin-lock-screen");
-      const pinCard = document.getElementById("pin-card");
-      const boxesContainer = document.getElementById("pin-boxes");
-      const realInput = document.getElementById("pin-real-input");
-      const feedbackEl = document.getElementById("pin-feedback");
-      const hintBtn = document.getElementById("btn-pin-hint");
-      const hintBox = document.getElementById("pin-hint-box");
-      const submitBtn = document.getElementById("btn-pin-submit");
-
-      if (!lockScreen || !boxesContainer || !realInput) return;
+      const appScreen  = document.getElementById("calendar-app");
+      const pinCard    = document.getElementById("pin-card");
+      const boxesWrap  = document.getElementById("pin-boxes");
+      const realInput  = document.getElementById("pin-real-input");
+      const feedback   = document.getElementById("pin-feedback");
+      const submitBtn  = document.getElementById("pin-submit-btn");
+      const hintBtn    = document.getElementById("pin-hint-btn");
+      const hintBox    = document.getElementById("pin-hint-box");
+      const lockAgain  = document.getElementById("btn-lock-again");
 
       let enteredPin = "";
-      let errorAttempt = 0;
 
-      const CUTE_ERROR_MESSAGES = [
-        "Casi, bebé... intenta de nuevo 😘",
-        "Ese no es nuestro código secreto, amor 🩷",
-        "Pista: piensa en nuestro comienzo oficial ✨",
-        "¡Ups! Otro intento, tú puedes vida 🫶🏽"
-      ];
-
-      try {
-        if (sessionStorage.getItem(PIN_SESSION_KEY) === "true") {
-          lockScreen.classList.add("hidden");
-          return;
-        }
-      } catch (e) {}
-
-      function renderPinBoxes() {
-        boxesContainer.innerHTML = "";
-        for (let i = 0; i < ACCESS_PIN.length; i++) {
-          const char = enteredPin[i] || "";
-          const isCurrent = i === enteredPin.length && enteredPin.length < ACCESS_PIN.length;
+      function renderBoxes(isError) {
+        boxesWrap.innerHTML = "";
+        for (let i = 0; i < PIN_LENGTH; i++) {
           const box = document.createElement("div");
-          box.className = `w-13 h-14 sm:w-14 sm:h-16 rounded-2xl border-2 flex items-center justify-center font-mono text-2xl sm:text-3xl font-semibold transition-all duration-150 ${
-            char
-              ? "bg-wine-800/85 border-gold-300 text-gold-200 shadow-[0_0_16px_rgba(232,205,148,0.28)]"
-              : isCurrent
-                ? "bg-wine-950/90 border-gold-400/70 text-gold-300/60"
-                : "bg-wine-950/75 border-gold-400/25 text-stone-500"
-          }`;
-          box.innerHTML = char
-            ? `<span>${char}</span>`
-            : `<span class="text-base opacity-60">${isCurrent ? "_" : "•"}</span>`;
-          boxesContainer.appendChild(box);
+          const char = enteredPin[i] || "";
+          box.className =
+            "pin-box" +
+            (char ? " is-filled" : "") +
+            (!isError && i === enteredPin.length ? " is-active" : "") +
+            (isError ? " is-error" : "");
+          box.textContent = char ? char : (i === enteredPin.length && !isError ? "_" : "");
+          boxesWrap.appendChild(box);
         }
       }
 
-      function unlockSuccess() {
-        feedbackEl.className = "min-h-[1.25rem] font-mono text-xs text-emerald-300 mb-3";
-        feedbackEl.textContent = "✓ Código correcto. Bienvenida, amor...";
-        try {
-          sessionStorage.setItem(PIN_SESSION_KEY, "true");
-        } catch (e) {}
-        setTimeout(() => {
-          lockScreen.classList.add("opacity-0", "pointer-events-none");
-          setTimeout(() => {
-            lockScreen.classList.add("hidden");
-          }, 420);
-        }, 250);
-      }
-
-      function verifyPin(isManualSubmit = false) {
-        if (enteredPin.length < ACCESS_PIN.length) {
-          if (isManualSubmit) {
-            feedbackEl.className = "min-h-[2.25rem] font-sans text-xs text-rose-300 mb-3 leading-snug px-2";
-            feedbackEl.textContent = `Faltan ${ACCESS_PIN.length - enteredPin.length} dígito(s), bebé 🩷`;
-            pinCard.classList.remove("shake-error");
-            void pinCard.offsetWidth;
-            pinCard.classList.add("shake-error");
-          }
-          return;
-        }
-
-        if (enteredPin === ACCESS_PIN) {
-          unlockSuccess();
+      function applySessionModeUI() {
+        const testControls = document.getElementById("test-controls");
+        const testBadge    = document.getElementById("test-mode-badge");
+        if (isTestMode()) {
+          testControls.classList.remove("hidden");
+          testControls.classList.add("flex");
+          testBadge.classList.remove("hidden");
         } else {
-          const cuteMsg = CUTE_ERROR_MESSAGES[errorAttempt % CUTE_ERROR_MESSAGES.length];
-          errorAttempt++;
-          feedbackEl.className = "min-h-[2.25rem] font-sans text-xs text-rose-300 mb-3 leading-snug px-2";
-          feedbackEl.textContent = cuteMsg;
-          pinCard.classList.remove("shake-error");
+          testControls.classList.add("hidden");
+          testControls.classList.remove("flex");
+          testBadge.classList.add("hidden");
+        }
+      }
+
+      function unlockSuccess(role) {
+        sessionStorage.setItem(SESSION_KEY, role);
+        lockScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        applySessionModeUI();
+        renderCalendar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function verifyPin() {
+        if (enteredPin === ACCESS_PIN || enteredPin === TEST_PIN) {
+          const role = enteredPin === TEST_PIN ? "test" : "user";
+          feedback.textContent = "";
+          unlockSuccess(role);
+        } else {
+          const msg = WRONG_PIN_MESSAGES[wrongAttempts % WRONG_PIN_MESSAGES.length];
+          wrongAttempts++;
+          feedback.textContent = msg;
+          renderBoxes(true);
+          pinCard.classList.remove("animate-shake");
           void pinCard.offsetWidth;
-          pinCard.classList.add("shake-error");
+          pinCard.classList.add("animate-shake");
           setTimeout(() => {
             enteredPin = "";
             realInput.value = "";
-            renderPinBoxes();
-          }, 520);
+            renderBoxes(false);
+          }, 550);
         }
       }
 
-      function setPinValue(rawValue, autoCheck = true) {
-        enteredPin = String(rawValue || "").replace(/\D/g, "").slice(0, ACCESS_PIN.length);
+      function addDigit(digit) {
+        if (enteredPin.length >= PIN_LENGTH) return;
+        enteredPin += digit;
         realInput.value = enteredPin;
-        feedbackEl.textContent = "";
-        renderPinBoxes();
-        if (autoCheck && enteredPin.length === ACCESS_PIN.length) {
-          verifyPin(false);
+        feedback.textContent = "";
+        renderBoxes(false);
+        if (enteredPin.length === PIN_LENGTH) {
+          setTimeout(verifyPin, 140);
         }
+      }
+
+      function removeLastDigit() {
+        if (enteredPin.length === 0) return;
+        enteredPin = enteredPin.slice(0, -1);
+        realInput.value = enteredPin;
+        feedback.textContent = "";
+        renderBoxes(false);
+      }
+
+      function clearPin() {
+        enteredPin = "";
+        realInput.value = "";
+        feedback.textContent = "";
+        renderBoxes(false);
       }
 
       realInput.addEventListener("input", () => {
-        setPinValue(realInput.value, true);
+        const clean = realInput.value.replace(/\D/g, "").slice(0, PIN_LENGTH);
+        enteredPin = clean;
+        realInput.value = clean;
+        feedback.textContent = "";
+        renderBoxes(false);
+        if (enteredPin.length === PIN_LENGTH) {
+          setTimeout(verifyPin, 140);
+        }
       });
 
       realInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          verifyPin(true);
+          verifyPin();
         }
       });
 
-      lockScreen.querySelectorAll("[data-digit]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const digit = btn.getAttribute("data-digit");
-          if (digit) {
-            setPinValue(enteredPin + digit, true);
-          }
-        });
+      document.querySelectorAll("#pin-keypad [data-digit]").forEach((btn) => {
+        btn.addEventListener("click", () => addDigit(btn.getAttribute("data-digit")));
       });
 
-      document.getElementById("pin-backspace")?.addEventListener("click", () => {
-        setPinValue(enteredPin.slice(0, -1), false);
-      });
-
-      document.getElementById("pin-clear")?.addEventListener("click", () => {
-        setPinValue("", false);
-      });
-
-      submitBtn?.addEventListener("click", () => {
-        verifyPin(true);
-      });
-
-      hintBtn?.addEventListener("click", () => {
-        if (!hintBox) return;
-        const isHidden = hintBox.classList.contains("hidden");
-        if (isHidden) {
-          hintBox.classList.remove("hidden");
-          hintBtn.setAttribute("aria-expanded", "true");
-        } else {
-          hintBox.classList.add("hidden");
-          hintBtn.setAttribute("aria-expanded", "false");
-        }
-      });
+      document.getElementById("pin-back").addEventListener("click", removeLastDigit);
+      document.getElementById("pin-clear").addEventListener("click", clearPin);
+      submitBtn.addEventListener("click", verifyPin);
 
       document.addEventListener("keydown", (e) => {
         if (lockScreen.classList.contains("hidden")) return;
         if (document.activeElement === realInput) return;
-
-        if (/^[0-9]$/.test(e.key)) {
-          e.preventDefault();
-          setPinValue(enteredPin + e.key, true);
-        } else if (e.key === "Backspace") {
-          e.preventDefault();
-          setPinValue(enteredPin.slice(0, -1), false);
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          verifyPin(true);
-        }
+        if (/^[0-9]$/.test(e.key)) addDigit(e.key);
+        if (e.key === "Backspace") removeLastDigit();
+        if (e.key === "Enter") verifyPin();
       });
 
-      renderPinBoxes();
+      hintBtn.addEventListener("click", () => {
+        hintBox.classList.toggle("hidden");
+      });
+
+      lockAgain.addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        clearPin();
+        appScreen.classList.add("hidden");
+        lockScreen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      renderBoxes(false);
+
+      const savedRole = getSessionRole();
+      if (savedRole === "user" || savedRole === "test") {
+        unlockSuccess(savedRole);
+      }
     }
 
-    /**
-     * ============================================================================
-     * 4. RENDERIZADO DE LAS CASILLAS DEL CALENDARIO
-     * ============================================================================
-     */
+    // =========================================================
+    // AVISO CÓMPLICE PARA DÍAS BLOQUEADOS POR FECHA
+    // =========================================================
+    function showLockedToast(item) {
+      const toast      = document.getElementById("locked-toast");
+      const toastTitle = document.getElementById("locked-toast-title");
+      const toastMsg   = document.getElementById("locked-toast-msg");
+
+      const msg = EARLY_CLICK_MESSAGES[earlyClickCount % EARLY_CLICK_MESSAGES.length];
+      earlyClickCount++;
+
+      const label = item.isBonus ? "BONUS" : `Día ${String(item.day).padStart(2, "0")}`;
+      toastTitle.textContent = `🔒 ${label} • Disponible el ${item.unlockDay} de diciembre`;
+      toastMsg.textContent = msg;
+
+      toast.classList.remove("hidden");
+      toast.classList.remove("animate-shake");
+      void toast.offsetWidth;
+      toast.classList.add("animate-shake");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3600);
+    }
+
+    // =========================================================
+    // RENDERIZADO DEL CALENDARIO Y ADIVINANZAS
+    // =========================================================
+    function saveOpened() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(openedDays));
+      updateProgress();
+    }
+
+    function saveGuesses() {
+      localStorage.setItem(GUESSES_KEY, JSON.stringify(userGuesses));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = openedDays.length;
+      document.getElementById("progress-text").textContent = `${count} / ${memories.length}`;
+      document.getElementById("progress-bar").style.width = `${(count / memories.length) * 100}%`;
+
+      const yesCount = Object.values(userGuesses).filter((v) => v === "yes").length;
+      document.getElementById("guess-score-text").textContent = `${yesCount} / 12`;
+    }
+
     function renderCalendar() {
       const grid = document.getElementById("calendar-grid");
-      const progressText = document.getElementById("progress-text");
-      const progressBar = document.getElementById("progress-bar");
-      const guessScoreText = document.getElementById("guess-score-text");
-      if (!grid) return;
-
       grid.innerHTML = "";
 
-      MEMORIES.forEach((item, index) => {
-        const isOpened = openedDays.has(item.day);
-        const guessStatus = dayGuesses[item.day];
+      memories.forEach((item, idx) => {
+        const isOpened   = openedDays.includes(item.day);
+        const isFinal    = Boolean(item.isFinal);
+        const isUnlocked = isDayUnlockedByDate(item);
+        const guessState = userGuesses[item.day];
+
         const card = document.createElement("button");
         card.type = "button";
-        card.setAttribute("aria-label", item.isFinal ? "Abrir BONUS: Carta y Canción" : `Abrir Día ${item.day}: ${item.title}`);
+        card.className = `door-card text-left rounded-2xl p-5 flex flex-col justify-between min-h-[188px] cursor-pointer relative overflow-hidden ${
+          !isUnlocked ? "is-locked" : isOpened ? "is-opened" : ""
+        } ${isFinal ? "is-final sm:col-span-2 lg:col-span-4" : ""}`;
 
-        if (item.isFinal) {
-          card.className = `door-card door-final col-span-2 sm:col-span-3 lg:col-span-4 rounded-2xl p-6 sm:p-7 text-left cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isOpened ? "opened" : ""}`;
+        let statusBadge = "";
+        if (!isUnlocked) {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-cream/55 text-[10px]">🔒 ${item.unlockDay} Dic</span>`;
+        } else if (!isFinal && guessState === "yes") {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px]">✓ Adivinado</span>`;
+        } else if (!isFinal && guessState === "no") {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-blush/20 border border-blush/40 text-blush text-[10px]">★ Sorpresa</span>`;
+        } else if (isOpened) {
+          statusBadge = `<span class="text-emerald-400 text-[11px]">✓ visto</span>`;
+        }
+
+        if (isFinal) {
           card.innerHTML = `
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 font-mono text-xs text-gold-300">
-                <span class="px-2 py-0.5 rounded bg-wine-900/90 border border-gold-400/30">// ${item.codeTag}</span>
-                <span>${isOpened ? "✓ Desbloqueado" : "★ Sobre Especial"}</span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs text-gold mb-2">
+                  <span>// ${item.commit} • ${item.dateLabel}</span>
+                  ${statusBadge}
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cream">
+                  ${isUnlocked ? item.title : `BONUS • Disponible el ${item.unlockDay} de diciembre`}
+                </h2>
+                <p class="text-xs sm:text-sm text-cream/70 mt-1">
+                  ${isUnlocked ? "El cierre de este calendario y una canción que dice todo por mí." : "Este sobre especial se abrirá el 24 de diciembre."}
+                </p>
               </div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-gold-200 group-hover:text-white transition-colors">
-                BONUS: Carta &amp; Canción
-              </h2>
-              <p class="text-xs sm:text-sm text-stone-300/85 max-w-xl">
-                El cierre de este calendario: unas palabras desde el corazón y nuestra canción.
-              </p>
-            </div>
-            <div class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-wine-900/90 group-hover:bg-wine-800 border border-gold-400/40 text-gold-200 font-mono text-xs transition self-start sm:self-center">
-              <span>${isOpened ? "Volver a leer" : "Abrir bonus"}</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 border border-gold/45 text-goldLight font-mono text-xs shrink-0 self-start sm:self-center">
+                <span>${isUnlocked ? "Abrir carta final" : `Abre el ${item.unlockDay} Dic`}</span>
+                <span>${isUnlocked ? "→" : "🔒"}</span>
+              </div>
             </div>
           `;
         } else {
-          const paddedDay = String(item.day).padStart(2, "0");
-          let statusBadge = "";
-          if (guessStatus === "yes") {
-            statusBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">✓ Adivinado</span>`;
-          } else if (guessStatus === "no") {
-            statusBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-200 border border-rose-400/35">★ Sorpresa</span>`;
-          } else if (isOpened) {
-            statusBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-gold-400/20 text-gold-200 border border-gold-400/35">✓ Abierto</span>`;
-          } else {
-            statusBadge = `<span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-wine-900/80 text-stone-400 border border-gold-400/15">#${paddedDay}</span>`;
-          }
-
-          card.className = `door-card rounded-2xl p-4 sm:p-5 text-left cursor-pointer group flex flex-col justify-between min-h-[185px] sm:min-h-[200px] ${isOpened ? "opened" : ""}`;
+          const dayNum = String(item.day).padStart(2, "0");
           card.innerHTML = `
-            <div class="flex items-start justify-between gap-2">
-              <span class="font-serif text-3xl sm:text-4xl font-bold text-gold-200 leading-none group-hover:text-white transition-colors">
-                ${paddedDay}
+            <div class="flex items-start justify-between w-full gap-2">
+              <span class="font-serif text-3xl sm:text-4xl font-bold ${!isUnlocked ? "text-cream/40" : isOpened ? "text-gold" : "text-cream/90"}">
+                ${dayNum}
               </span>
-              ${statusBadge}
+              <div class="flex items-center gap-1.5 font-mono text-[11px] shrink-0">
+                ${statusBadge}
+                <span class="px-2 py-0.5 rounded bg-black/35 border border-white/10 text-cream/55">
+                  #${dayNum}
+                </span>
+              </div>
             </div>
 
-            <div class="mt-3.5">
-              <p class="font-mono text-[10px] text-gold-300/75 truncate">
-                ${item.shortLabel}
-              </p>
-              ${
-                isOpened
-                  ? `<h2 class="font-serif text-lg sm:text-xl font-semibold text-gold-200 leading-snug mt-0.5">${item.title}</h2>
-                     <p class="font-mono text-[11px] text-gold-300/80 mt-1">Pista: «${item.hint}»</p>`
-                  : `<div class="mt-1.5">
-                       <span class="font-mono text-[10px] uppercase tracking-wider text-stone-400 block">Pista</span>
-                       <p class="font-serif text-xl sm:text-2xl italic font-semibold text-gold-200 leading-snug">«${item.hint}»</p>
-                     </div>`
-              }
+            <div class="mt-4">
+              <p class="font-mono text-[11px] ${!isUnlocked ? "text-cream/45" : "text-goldLight/75"} mb-1">${item.dateLabel}</p>
+              <h3 class="font-serif text-xl font-semibold ${!isUnlocked ? "text-cream/55" : "text-cream"} leading-snug">
+                ${!isUnlocked ? `Abre el ${item.unlockDay} de diciembre` : isOpened ? item.title : "Abrir recuerdo"}
+              </h3>
+              ${isUnlocked ? `
+                <p class="mt-1.5 text-xs text-cream/70 leading-relaxed line-clamp-2">
+                  <span class="font-mono text-[10px] text-gold/85 uppercase tracking-wider">Pista:</span>
+                  <span class="italic text-cream/85">«${item.clue}»</span>
+                </p>
+              ` : `
+                <p class="mt-1.5 text-xs text-cream/40 italic">
+                  Recuerdo bloqueado hasta su fecha…
+                </p>
+              `}
             </div>
 
-            <div class="mt-3 pt-2.5 border-t border-gold-400/15 flex items-center justify-between font-mono text-[11px] text-stone-400 group-hover:text-gold-300 transition-colors">
-              <span>${isOpened ? "volver a ver" : "¿adivinas? abrir"}</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            <div class="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-cream/50 w-full">
+              <span>${!isUnlocked ? "bloqueado por fecha" : isOpened ? "volver a leer" : "¿adivinas cuál es?"}</span>
+              <span>${!isUnlocked ? "🔒" : isOpened ? "✦" : "+"}</span>
             </div>
           `;
         }
 
-        card.addEventListener("click", () => openMemoryModal(index));
+        card.addEventListener("click", () => {
+          if (!isUnlocked) {
+            showLockedToast(item);
+            return;
+          }
+          openMemoryModal(idx);
+        });
+
         grid.appendChild(card);
       });
 
-      const count = openedDays.size;
-      const total = MEMORIES.length;
-      const { guessedCount } = getGuessStats();
-      if (progressText) progressText.textContent = `${count} / ${total}`;
-      if (progressBar) progressBar.style.width = `${Math.round((count / total) * 100)}%`;
-      if (guessScoreText) guessScoreText.textContent = `${guessedCount} / 12`;
+      updateProgress();
     }
 
-    /**
-     * ============================================================================
-     * 5. MODAL DE RECUERDO Y VISOR DE ZOOM
-     * ============================================================================
-     */
-    function openLightbox(src, caption) {
-      const lbModal = document.getElementById("lightbox-modal");
-      const lbImg = document.getElementById("lightbox-img");
-      const lbCap = document.getElementById("lightbox-caption");
-      if (!lbModal || !lbImg) return;
-      lbImg.src = src;
-      if (lbCap) lbCap.textContent = caption || "Vista ampliada";
-      lbModal.classList.remove("hidden");
-      lbModal.classList.add("flex");
+    function openLightbox(src) {
+      const lb = document.getElementById("image-lightbox");
+      document.getElementById("lightbox-img").src = src;
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
     }
 
     function closeLightbox() {
-      const lbModal = document.getElementById("lightbox-modal");
-      if (!lbModal) return;
-      lbModal.classList.add("hidden");
-      lbModal.classList.remove("flex");
+      const lb = document.getElementById("image-lightbox");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
     }
 
-    function openMemoryModal(index) {
-      currentModalIndex = index;
-      const item = MEMORIES[index];
-      const modal = document.getElementById("memory-modal");
-      const container = document.getElementById("modal-container");
-      const bodyEl = document.getElementById("modal-body");
-      const tagEl = document.getElementById("modal-tag");
-      const dateEl = document.getElementById("modal-date");
-      const counterEl = document.getElementById("modal-counter");
-      const prevBtn = document.getElementById("btn-prev-day");
-      const nextBtn = document.getElementById("btn-next-day");
+    function renderGuessWidget(item) {
+      const currentGuess = userGuesses[item.day];
+      let feedbackHtml = "";
+      if (currentGuess === "yes") {
+        feedbackHtml = `<p class="mt-2.5 text-xs text-emerald-300 font-medium">${item.guessedYesReply}</p>`;
+      } else if (currentGuess === "no") {
+        feedbackHtml = `<p class="mt-2.5 text-xs text-blush font-medium">${item.guessedNoReply}</p>`;
+      }
 
-      if (!item || !modal || !bodyEl) return;
+      return `
+        <div class="mt-5 rounded-xl border border-gold/20 bg-white/[0.03] p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-[11px] text-goldLight/80">// trivia_recuerdo</span>
+            <span class="font-mono text-[11px] text-cream/55">Pista: «${item.clue}»</span>
+          </div>
+          <p class="text-xs sm:text-sm text-cream/90 mb-3">
+            ¿Adivinaste qué foto o captura era antes de abrirla?
+          </p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              data-guess="yes"
+              class="guess-choice-btn py-2 px-3 rounded-lg font-mono text-xs border transition cursor-pointer ${
+                currentGuess === "yes"
+                  ? "bg-emerald-500/25 border-emerald-400 text-emerald-200"
+                  : "bg-black/35 border-white/15 text-cream/80 hover:border-emerald-400/60"
+              }"
+            >
+              ¡Sí, le atiné! ✨
+            </button>
+            <button
+              type="button"
+              data-guess="no"
+              class="guess-choice-btn py-2 px-3 rounded-lg font-mono text-xs border transition cursor-pointer ${
+                currentGuess === "no"
+                  ? "bg-blush/25 border-blush text-rose-200"
+                  : "bg-black/35 border-white/15 text-cream/80 hover:border-blush/60"
+              }"
+            >
+              No, me sorprendiste 🙈
+            </button>
+          </div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
 
-      openedDays.add(item.day);
-      saveOpenedState();
-      renderCalendar();
+    function openMemoryModal(idx) {
+      const targetItem = memories[idx];
+      if (!isDayUnlockedByDate(targetItem)) {
+        showLockedToast(targetItem);
+        return;
+      }
 
-      tagEl.textContent = `// ${item.codeTag}`;
-      dateEl.textContent = item.dateLabel;
-      counterEl.textContent = item.isFinal ? "BONUS ★" : `Día ${item.day} de 12`;
+      currentIndex = idx;
+      const item = memories[idx];
 
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === MEMORIES.length - 1;
+      if (!openedDays.includes(item.day)) {
+        openedDays.push(item.day);
+        saveOpened();
+        renderCalendar();
+      }
+
+      document.getElementById("modal-badge").textContent = item.commit;
+      document.getElementById("modal-date").textContent = item.dateLabel;
+      document.getElementById("modal-counter").textContent = item.isBonus
+        ? "BONUS ★"
+        : `${item.day} / 12`;
+
+      const container = document.getElementById("modal-content");
 
       if (item.isFinal) {
-        const { guessedCount, answeredCount } = getGuessStats();
-        let scoreSummaryMessage = "";
-        if (answeredCount === 0) {
-          scoreSummaryMessage = "Aún no respondes las adivinanzas de los 12 días… ¡cuando lo hagas verás aquí nuestro nivel de telepatía! 👀";
-        } else if (guessedCount >= 9) {
-          scoreSummaryMessage = "¡Nivel de telepatía desbloqueado! Te acuerdas de cada detalle de nuestra historia 🩷";
-        } else if (guessedCount >= 5) {
-          scoreSummaryMessage = "¡Muy buena memoria, amor! Aunque algunas sorpresas sí lograron tomarte desprevenida 😉";
-        } else {
-          scoreSummaryMessage = "¡Parece que me tocó sorprenderte bastante! Toca repetir momentos juntos para refrescar memoria 😘";
-        }
+        const yesCount = Object.values(userGuesses).filter((v) => v === "yes").length;
+        const answeredCount = Object.keys(userGuesses).length;
+        const scoreSummary = answeredCount > 0
+          ? `<div class="mb-5 rounded-xl border border-emerald-400/30 bg-emerald-950/30 px-4 py-3 text-center font-mono text-xs text-emerald-200">
+               ✨ Puntaje de nuestra historia: adivinaste <strong>${yesCount} de 12</strong> recuerdos.
+             </div>`
+          : "";
 
-        bodyEl.innerHTML = `
-          <div class="space-y-5">
-            <div class="text-center sm:text-left">
-              <span class="font-mono text-xs uppercase tracking-widest text-gold-400">★ BONUS TRACK</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-gold-200 mt-1">
-                ${item.title}
-              </h2>
+        container.innerHTML = `
+          <div class="text-center mb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-goldLight font-mono text-xs mb-2.5">
+              BONUS • Para ti
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cream">Feliz Navidad, mi vida</h2>
+          </div>
+
+          ${scoreSummary}
+
+          <div class="rounded-2xl border border-gold/25 bg-gradient-to-b from-wine/45 to-pine/40 p-5 sm:p-6 text-cream/90 text-sm sm:text-base leading-relaxed space-y-4">
+            <p>
+              Quería hacerte este pequeño calendario con algunos de nuestros momentos para recordarte cuánto te quiero y lo feliz que me hace tenerte en mi vida.
+            </p>
+            <p>
+              Aunque hoy no podamos estar juntas en persona para darte un abrazo y entregarte esto en tus manos, quiero que sepas que cada día estoy pensando en ti y en lo increíble que ha sido compartir este tiempo contigo. Gracias por cada risa, por cada conversación hasta tarde, por tu cariño y por hacerme sentir tan especial incluso a la distancia.
+            </p>
+            <p>
+              Sé que pronto llegará el momento de volver a vernos y seguir sumando recuerdos juntas. Mientras tanto, quería regalarte este pedacito de nuestra historia.
+            </p>
+            <p class="font-serif italic text-xl text-goldLight pt-1">
+              Te quiero muchísimo. Eres mi persona favorita, bebé🫶🏽
+            </p>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-emerald-400/30 bg-pine/55 p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs text-emerald-300">♫ soundtrack // canción_dedicada</span>
+              <a href="https://open.spotify.com/intl-es/track/5uCax9HTNlzGybIStD3vDh" target="_blank" rel="noopener noreferrer"
+                 class="font-mono text-xs text-goldLight hover:underline">
+                Abrir en Spotify ↗
+              </a>
             </div>
-
-            <div class="rounded-2xl bg-forest-950/85 border border-gold-400/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="font-mono text-[11px] text-emerald-300/90 mb-0.5">// resultado_adivinanzas</div>
-                <p class="font-serif text-xl sm:text-2xl font-semibold text-gold-200">
-                  Adivinaste ${guessedCount} de 12 recuerdos ✨
-                </p>
-                <p class="text-xs sm:text-sm text-stone-300/90 mt-1 leading-relaxed">
-                  ${scoreSummaryMessage}
-                </p>
-              </div>
-              <div class="px-3.5 py-2 rounded-xl bg-wine-900/80 border border-gold-400/25 font-mono text-sm text-gold-200 shrink-0 self-start sm:self-center">
-                ${guessedCount}/12 🩷
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-wine-950/75 border border-gold-400/25 p-5 sm:p-6 space-y-4 text-stone-200 text-sm sm:text-base leading-relaxed shadow-inner">
-              ${item.letterParagraphs.map((p, idx) => `
-                <p class="${idx === item.letterParagraphs.length - 1 ? 'font-serif text-xl sm:text-2xl text-gold-200 font-semibold pt-1' : ''}">
-                  ${p}
-                </p>
-              `).join("")}
-            </div>
-
-            <div class="space-y-3">
-              <div class="flex items-center justify-between font-mono text-xs text-gold-300/90">
-                <span>♫ soundtrack.play()</span>
-                <a
-                  href="${item.spotifyDirectUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="underline hover:text-gold-200 transition"
-                >
-                  Abrir en Spotify ↗
-                </a>
-              </div>
-
-              <div class="rounded-2xl overflow-hidden border border-gold-400/30 bg-black/50">
-                <iframe
-                  style="border-radius: 12px"
-                  src="${item.spotifyEmbedUrl}"
-                  width="100%"
-                  height="152"
-                  frameborder="0"
-                  allowfullscreen=""
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"
-                ></iframe>
-              </div>
-            </div>
+            <iframe
+              style="border-radius:12px"
+              src="https://open.spotify.com/embed/track/5uCax9HTNlzGybIStD3vDh?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              frameborder="0"
+              allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
           </div>
         `;
       } else {
-        const activeImgSrc = tempImageOverrides[item.day] || item.imgSrc;
-        const currentGuess = dayGuesses[item.day];
-        const yesReaction = item.yesReaction || "¡Memoria intacta! Sabía que te acordabas de cada detalle nuestro 🩷";
-        const noReaction = item.noReaction || "¡Punto para mí! Me encanta seguir sorprendiéndote con nuestros recuerdos 😘";
-
-        bodyEl.innerHTML = `
-          <div class="space-y-4">
-            <div class="relative rounded-2xl overflow-hidden border border-gold-400/30 bg-black/75 flex items-center justify-center">
-              <img
-                id="modal-photo"
-                src="${activeImgSrc}"
-                alt="${item.title}"
-                class="w-full max-h-[70vh] object-contain cursor-zoom-in transition-transform duration-300"
-              />
-
-              <button
-                id="btn-zoom-photo"
-                type="button"
-                title="Ver en pantalla completa"
-                class="hidden absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-black/75 hover:bg-wine-900 border border-gold-400/40 text-gold-200 font-mono text-[11px] backdrop-blur-sm transition cursor-pointer"
-              >
-                ⤢ Ampliar
-              </button>
-
-              <div id="photo-fallback" class="hidden flex-col items-center justify-center text-center p-6 sm:p-8 space-y-3">
-                <div class="w-12 h-12 rounded-2xl bg-wine-900/90 border border-gold-400/30 flex items-center justify-center text-gold-300 font-mono text-lg">
-                  img
-                </div>
-                <p class="font-mono text-xs text-gold-300">
-                  Ruta esperada: <span class="text-stone-300">fotos/${item.fileName}</span>
-                </p>
-                <p class="text-xs text-stone-400 max-w-sm">
-                  Al subir tu carpeta <code class="text-gold-300">fotos/</code> junto al HTML, la imagen cargará aquí automáticamente.
-                </p>
-                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-wine-800 hover:bg-wine-700 text-gold-200 font-mono text-xs border border-gold-400/30 cursor-pointer transition">
-                  <span>+ Probar foto aquí</span>
-                  <input id="local-file-picker" type="file" accept="image/*" class="hidden" />
-                </label>
-              </div>
-            </div>
-
-            <div class="pt-1">
-              <div class="font-mono text-xs text-gold-400 mb-1">
-                Día ${String(item.day).padStart(2, "0")} • ${item.dateLabel}
-              </div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-gold-200 mb-2">
-                ${item.title}
-              </h2>
-              <p class="text-stone-200/95 text-sm sm:text-base leading-relaxed">
-                ${item.text}
-              </p>
-            </div>
-
-            <div class="mt-4 rounded-2xl bg-wine-950/85 border border-gold-400/25 p-4 sm:p-5">
-              <div class="font-mono text-[11px] text-gold-300/85 mb-1">
-                // trivia_recuerdo • Pista: <span class="text-gold-200 font-semibold">"${item.hint}"</span>
-              </div>
-              <p class="text-sm sm:text-base font-medium text-gold-200 mb-3">
-                ¿Adivinaste qué foto o captura era antes de abrirla?
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button
-                  id="btn-guess-yes"
-                  type="button"
-                  class="px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm border transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                    currentGuess === "yes"
-                      ? "bg-emerald-600/35 border-emerald-300 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.25)]"
-                      : "bg-wine-900/70 hover:bg-emerald-900/40 border-gold-400/25 text-stone-200"
-                  }"
-                >
-                  <span>¡Sí, le atiné! ✨</span>
-                </button>
-
-                <button
-                  id="btn-guess-no"
-                  type="button"
-                  class="px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm border transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                    currentGuess === "no"
-                      ? "bg-rose-600/35 border-rose-300 text-rose-100 shadow-[0_0_14px_rgba(244,63,94,0.25)]"
-                      : "bg-wine-900/70 hover:bg-rose-900/40 border-gold-400/25 text-stone-200"
-                  }"
-                >
-                  <span>No, me sorprendiste 🙈</span>
-                </button>
-              </div>
-
-              <div
-                id="guess-reaction-box"
-                class="${currentGuess ? "" : "hidden"} mt-3 p-3 rounded-xl border text-xs sm:text-sm leading-relaxed ${
-                  currentGuess === "yes"
-                    ? "bg-emerald-950/60 border-emerald-400/30 text-emerald-200"
-                    : "bg-wine-900/70 border-rose-300/30 text-rose-100"
-                }"
-              >
-                ${currentGuess === "yes" ? yesReaction : currentGuess === "no" ? noReaction : ""}
-              </div>
+        const imgSrc = customImageMap[item.day] || encodeURI(item.image);
+        container.innerHTML = `
+          <div class="relative w-full rounded-xl overflow-hidden border border-gold/25 bg-black/60 mb-4 flex items-center justify-center group">
+            <img
+              id="modal-photo"
+              src="${imgSrc}"
+              alt="${item.title}"
+              class="w-full max-h-[72vh] object-contain cursor-zoom-in"
+            />
+            <button
+              type="button"
+              id="btn-zoom-photo"
+              class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black text-goldLight border border-gold/40 font-mono text-[11px] backdrop-blur-sm transition cursor-pointer"
+            >
+              🔍 Ampliar
+            </button>
+            <div id="photo-fallback" class="hidden p-8 text-center">
+              <p class="font-mono text-xs text-goldLight mb-2">Ruta esperada: ${item.image}</p>
+              <p class="text-xs text-cream/65 mb-4">Si estás viendo una vista previa sin la carpeta local, puedes cargar la foto aquí para probarla:</p>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gold/20 border border-gold/40 text-goldLight font-mono text-xs cursor-pointer hover:bg-gold/30 transition">
+                <span>+ Probar foto aquí ahora</span>
+                <input type="file" accept="image/*" id="inline-file-picker" class="hidden" />
+              </label>
             </div>
           </div>
+
+          <div>
+            <p class="font-mono text-xs text-gold/85 mb-1">Día ${String(item.day).padStart(2, "0")} • ${item.dateLabel}</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cream mb-2.5">${item.title}</h2>
+            <p class="text-cream/90 text-sm sm:text-base leading-relaxed">
+              ${item.caption}
+            </p>
+          </div>
+
+          ${renderGuessWidget(item)}
         `;
 
         const imgEl = document.getElementById("modal-photo");
-        const zoomBtn = document.getElementById("btn-zoom-photo");
         const fallbackEl = document.getElementById("photo-fallback");
-        const filePicker = document.getElementById("local-file-picker");
-        const yesBtn = document.getElementById("btn-guess-yes");
-        const noBtn = document.getElementById("btn-guess-no");
-        const reactionBox = document.getElementById("guess-reaction-box");
+        const zoomBtn = document.getElementById("btn-zoom-photo");
 
-        if (imgEl && fallbackEl) {
-          imgEl.onload = () => {
+        imgEl.addEventListener("click", () => openLightbox(imgEl.src));
+        zoomBtn.addEventListener("click", () => openLightbox(imgEl.src));
+
+        imgEl.addEventListener("error", () => {
+          imgEl.classList.add("hidden");
+          zoomBtn.classList.add("hidden");
+          fallbackEl.classList.remove("hidden");
+        });
+
+        const picker = document.getElementById("inline-file-picker");
+        if (picker) {
+          picker.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            customImageMap[item.day] = url;
+            imgEl.src = url;
             imgEl.classList.remove("hidden");
+            zoomBtn.classList.remove("hidden");
             fallbackEl.classList.add("hidden");
-            fallbackEl.classList.remove("flex");
-            if (zoomBtn) zoomBtn.classList.remove("hidden");
-          };
-          imgEl.onerror = () => {
-            imgEl.classList.add("hidden");
-            if (zoomBtn) zoomBtn.classList.add("hidden");
-            fallbackEl.classList.remove("hidden");
-            fallbackEl.classList.add("flex");
-          };
-          imgEl.addEventListener("click", () => {
-            if (!imgEl.classList.contains("hidden")) {
-              openLightbox(imgEl.src, `${item.title} (${item.dateLabel})`);
-            }
           });
         }
 
-        zoomBtn?.addEventListener("click", () => {
-          if (imgEl && !imgEl.classList.contains("hidden")) {
-            openLightbox(imgEl.src, `${item.title} (${item.dateLabel})`);
-          }
+        container.querySelectorAll(".guess-choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            userGuesses[item.day] = btn.getAttribute("data-guess");
+            saveGuesses();
+            renderCalendar();
+            openMemoryModal(idx);
+          });
         });
-
-        filePicker?.addEventListener("change", (event) => {
-          const file = event.target.files?.[0];
-          if (!file) return;
-          const objectUrl = URL.createObjectURL(file);
-          tempImageOverrides[item.day] = objectUrl;
-          imgEl.src = objectUrl;
-          showToast("Foto cargada en vista previa");
-        });
-
-        function handleGuessChoice(choice) {
-          dayGuesses[item.day] = choice;
-          saveGuessesState();
-          renderCalendar();
-
-          if (yesBtn && noBtn && reactionBox) {
-            yesBtn.className = `px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm border transition cursor-pointer flex items-center justify-center gap-1.5 ${
-              choice === "yes"
-                ? "bg-emerald-600/35 border-emerald-300 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.25)]"
-                : "bg-wine-900/70 hover:bg-emerald-900/40 border-gold-400/25 text-stone-200"
-            }`;
-            noBtn.className = `px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm border transition cursor-pointer flex items-center justify-center gap-1.5 ${
-              choice === "no"
-                ? "bg-rose-600/35 border-rose-300 text-rose-100 shadow-[0_0_14px_rgba(244,63,94,0.25)]"
-                : "bg-wine-900/70 hover:bg-rose-900/40 border-gold-400/25 text-stone-200"
-            }`;
-
-            reactionBox.className = `mt-3 p-3 rounded-xl border text-xs sm:text-sm leading-relaxed ${
-              choice === "yes"
-                ? "bg-emerald-950/60 border-emerald-400/30 text-emerald-200"
-                : "bg-wine-900/70 border-rose-300/30 text-rose-100"
-            }`;
-            reactionBox.textContent = choice === "yes" ? yesReaction : noReaction;
-          }
-        }
-
-        yesBtn?.addEventListener("click", () => handleGuessChoice("yes"));
-        noBtn?.addEventListener("click", () => handleGuessChoice("no"));
       }
 
-      if (container) {
-        container.classList.remove("modal-animate");
-        void container.offsetWidth;
-        container.classList.add("modal-animate");
-      }
-
-      modal.classList.remove("hidden");
-      modal.scrollTop = 0;
-    }
-
-    function closeMemoryModal() {
       const modal = document.getElementById("memory-modal");
-      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("modal-box").scrollTop = 0;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("memory-modal");
       modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
-    /**
-     * ============================================================================
-     * 6. PARTÍCULAS DORADAS DE FONDO
-     * ============================================================================
-     */
-    function initParticles() {
-      const canvas = document.getElementById("particles-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let width = 0;
-      let height = 0;
-      let particles = [];
+    document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+    document.getElementById("memory-modal").addEventListener("click", (e) => {
+      if (e.target.id === "memory-modal") closeModal();
+    });
 
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+    document.getElementById("btn-close-lightbox").addEventListener("click", closeLightbox);
+    document.getElementById("image-lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "image-lightbox") closeLightbox();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      const prevIdx = (currentIndex - 1 + memories.length) % memories.length;
+      if (!isDayUnlockedByDate(memories[prevIdx])) {
+        showLockedToast(memories[prevIdx]);
+        return;
       }
+      openMemoryModal(prevIdx);
+    });
 
-      function createParticles() {
-        const count = Math.min(45, Math.floor((width * height) / 28000));
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 1.6 + 0.5,
-          vx: (Math.random() - 0.5) * 0.18,
-          vy: -Math.random() * 0.25 - 0.08,
-          alpha: Math.random() * 0.5 + 0.15
-        }));
+    document.getElementById("btn-next").addEventListener("click", () => {
+      const nextIdx = (currentIndex + 1) % memories.length;
+      if (!isDayUnlockedByDate(memories[nextIdx])) {
+        showLockedToast(memories[nextIdx]);
+        return;
       }
+      openMemoryModal(nextIdx);
+    });
 
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y < -5) p.y = height + 5;
-          if (p.x < -5) p.x = width + 5;
-          if (p.x > width + 5) p.x = -5;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(232, 205, 148, ${p.alpha})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(animate);
-      }
-
-      resize();
-      createParticles();
-      animate();
-      window.addEventListener("resize", () => {
-        resize();
-        createParticles();
-      });
-    }
-
-    /**
-     * ============================================================================
-     * 7. INICIALIZACIÓN DE EVENTOS
-     * ============================================================================
-     */
-    window.addEventListener("DOMContentLoaded", () => {
-      initPinLock();
-      loadOpenedState();
+    document.getElementById("btn-open-all").addEventListener("click", () => {
+      if (!isTestMode()) return;
+      openedDays = memories.map((m) => m.day);
+      saveOpened();
       renderCalendar();
-      initParticles();
+    });
 
-      document.getElementById("btn-close-modal")?.addEventListener("click", closeMemoryModal);
-      document.getElementById("btn-close-lightbox")?.addEventListener("click", closeLightbox);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!isTestMode()) return;
+      openedDays = [];
+      userGuesses = {};
+      saveOpened();
+      saveGuesses();
+      renderCalendar();
+    });
 
-      document.getElementById("lightbox-modal")?.addEventListener("click", (e) => {
-        if (e.target.id === "lightbox-modal" || e.target.tagName === "IMG") {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const lb = document.getElementById("image-lightbox");
+        if (!lb.classList.contains("hidden")) {
           closeLightbox();
-        }
-      });
-
-      document.getElementById("memory-modal")?.addEventListener("click", (e) => {
-        if (e.target.id === "memory-modal" || e.target.id === "modal-backdrop-wrapper") {
-          closeMemoryModal();
-        }
-      });
-
-      document.getElementById("btn-prev-day")?.addEventListener("click", () => {
-        if (currentModalIndex > 0) openMemoryModal(currentModalIndex - 1);
-      });
-
-      document.getElementById("btn-next-day")?.addEventListener("click", () => {
-        if (currentModalIndex < MEMORIES.length - 1) openMemoryModal(currentModalIndex + 1);
-      });
-
-      document.getElementById("btn-unlock-all")?.addEventListener("click", () => {
-        MEMORIES.forEach((m) => openedDays.add(m.day));
-        saveOpenedState();
-        renderCalendar();
-        showToast("Todas las puertas han sido desbloqueadas");
-      });
-
-      document.getElementById("btn-reset")?.addEventListener("click", () => {
-        openedDays.clear();
-        dayGuesses = {};
-        saveOpenedState();
-        saveGuessesState();
-        renderCalendar();
-        showToast("Estado reiniciado: puertas cerradas");
-      });
-
-      document.addEventListener("keydown", (e) => {
-        const lbModal = document.getElementById("lightbox-modal");
-        if (lbModal && !lbModal.classList.contains("hidden")) {
-          if (e.key === "Escape") closeLightbox();
           return;
         }
-        const modal = document.getElementById("memory-modal");
-        if (!modal || modal.classList.contains("hidden")) return;
-        if (e.key === "Escape") closeMemoryModal();
-        if (e.key === "ArrowLeft" && currentModalIndex > 0) openMemoryModal(currentModalIndex - 1);
-        if (e.key === "ArrowRight" && currentModalIndex < MEMORIES.length - 1) openMemoryModal(currentModalIndex + 1);
-      });
+        closeModal();
+      }
     });
+
+    initPinLock();
   </script>
 </body>
 </html>
